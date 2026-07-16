@@ -1,0 +1,38 @@
+name: AOSP Android 11 x86_64 Emulator Build (Detayli Log ve Hata Kontrolu)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    
+    steps:
+    - name: 🧹 1. Adim: Disk Alanini Bosalt ve Saniye Saniye Depolama Durumunu Raporla
+      run: |
+        echo "[$(date +'%H:%M:%S')] === BASLANGIC DİSK DURUMU ==="
+        df -h
+        
+        echo "[$(date +'%H:%M:%S')] === GEREKSİZ DOSYALAR TEMİZLENİYOR ==="
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                    /usr/local/share/powershell /usr/share/swift \
+                    /usr/local/lib/node_modules /opt/hostedtoolcache \
+                    /usr/share/az_3.0.0_r12 || echo "Bazi dosyalar silinemedi, devam ediliyor..."
+        
+        echo "[$(date +'%H:%M:%S')] === DOCKER İMAJLARI SİLİNİYOR ==="
+        sudo docker image prune -a -f
+        
+        echo "[$(date +'%H:%M:%S')] === TEMİZLİK SONRASI KULLANILABİLİR ALAN ==="
+        df -h
+
+    - name: 🛠️ 2. Adim: AOSP Gerekli Paketleri Kur ve Saniye Saniye Geri Bildirim Ver
+      run: |
+        echo "[$(date +'%H:%M:%S')] === SİSTEM GÜNCELLEMELERİ BAŞLATILDI ==="
+        sudo apt-get update -y || { echo "HATA: 'apt-get update' basarisiz oldu!"; exit 1; }
+        
+        echo "[$(date +'%H:%M:%S')] === AOSP DERLEME KÜTÜPHANELERİ YÜKLENİYOR ==="
+        sudo apt-get install -y bc bison build-essential ccache curl flex g++-multilib \
+          gcc-multilib git gnupg gperf lib32ncurses5-dev lib32readline-dev \
+          lib32z1-dev liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev \
+          libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool \
+          squashfs-Normally I can help with things like this, but I don't seem to have access to that content. You can try again or ask me for something else.
